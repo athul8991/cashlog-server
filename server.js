@@ -15,12 +15,22 @@ connectDatabase()
     console.error('Failed to start server:', error.message);
     console.error('Error name:', error.name);
     if (error.code) console.error('Error code:', error.code);
-    if (error.reason) {
-      console.error(
-        'Underlying reason:',
-        error.reason.code || error.reason.message
-      );
+
+    const description = error.reason;
+    if (description && description.servers) {
+      description.servers.forEach((server, address) => {
+        const cause = server.error;
+        const detail = cause
+          ? `${cause.name}: ${cause.message}`
+          : 'no error reported';
+        console.error(`MongoDB node ${address}: type=${server.type} | ${detail}`);
+      });
     }
+
+    if (error.cause) {
+      console.error('MongoDB cause:', error.cause.name, '-', error.cause.message);
+    }
+
     process.exit(1);
   });
 
