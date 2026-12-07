@@ -13,6 +13,14 @@ connectDatabase()
   })
   .catch((error) => {
     console.error('Failed to start server:', error.message);
+    console.error('Error name:', error.name);
+    if (error.code) console.error('Error code:', error.code);
+    if (error.reason) {
+      console.error(
+        'Underlying reason:',
+        error.reason.code || error.reason.message
+      );
+    }
     process.exit(1);
   });
 
