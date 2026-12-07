@@ -43,6 +43,8 @@ async function connectDatabase() {
   await describeTarget(env.mongoUri);
 
   const options = env.dbName ? { dbName: env.dbName } : {};
+  console.log(env.mongoUri);
+  
   await mongoose.connect(env.mongoUri, options);
 
   console.log('MongoDB connected');
